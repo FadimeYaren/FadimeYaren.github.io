@@ -43,8 +43,8 @@
     const baseURL = document.querySelector('base')?.href || (new URL('.', location.href)).href;
 
     // sözlük fetch’leri:
-    const common   = await loadJSON(new URL(`data/i18n/common.${lang}.json`, baseURL).href);
-    const pageDict = await loadJSON(new URL(`data/i18n/${page}.${lang}.json`, baseURL).href);
+    const common   = await loadJSON(new URL(`/data/i18n/common.${lang}.json`, location.origin).href);
+    const pageDict = await loadJSON(new URL(`/data/i18n/${page}.${lang}.json`, location.origin).href);
 
     const dict = {...common, ...pageDict};
 

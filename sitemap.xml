@@ -2,13 +2,6 @@
 <urlset 
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- Ana sayfa -->
-  <url>
-    <loc>https://fadimeyaren.github.io/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
   <!-- Blog ana sayfası -->
   <url>
     <loc>https://fadimeyaren.github.io/blog.html</loc>
@@ -100,5 +93,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+
+  <!-- Oyunlar ve portfolyo -->
+  <url><loc>https://fadimeyaren.github.io/games/</loc></url>
+  <url><loc>https://fadimeyaren.github.io/projects.html</loc></url>
+  <url><loc>https://fadimeyaren.github.io/games/butterfly-effect/</loc></url>
 
 </urlset>

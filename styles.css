@@ -710,3 +710,18 @@ body.light .toggle{
 /* Progress bar vs. üstünde kalsın diye (senin bar 60 idi) */
 .progress{ z-index: 60; } /* bilgi: toggles zaten 10000 */
 
+
+
+/* FYD site navigation and game library */
+.fyd-site-nav { flex-wrap:wrap; justify-content:center; overflow:visible; max-width:100%; }
+.fyd-site-nav a:focus-visible { outline:2px solid var(--accent-strong); outline-offset:3px; }
+.fyd-section-intro { margin:0 0 18px; color:var(--muted); font-size:14px; }
+.fyd-games .fyd-game-card { position:relative; isolation:isolate; overflow:hidden; min-height:330px; display:flex; align-items:center; border:1px solid #916bb0; border-radius:18px; background:#21162e; color:#f5e9ff; }
+.fyd-games .fyd-game-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+.fyd-games .fyd-game-card::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#180f29f5,#180f29dc 42%,#180f2930); }
+.fyd-games .fyd-game-copy { padding:clamp(20px,4vw,40px); max-width:560px; }
+.fyd-games .fyd-game-copy h3 { font-family:'Playfair Display',Georgia,serif; color:#f5e9ff; font-size:clamp(28px,4vw,42px); line-height:1.15; margin:10px 0; }
+.fyd-games .fyd-game-copy p { color:#f0e6f8; }
+.fyd-games .fyd-game-copy .fyd-game-meta { color:#e0c9f0; font-size:12px; }
+.fyd-games .fyd-game-copy .btn { margin:6px 0; }
+@media(max-width:600px){ .fyd-games .fyd-game-card{align-items:end; min-height:380px;} .fyd-games .fyd-game-card::after{background:linear-gradient(0deg,#180f29f5,#180f29d9 48%,#180f2920);} }

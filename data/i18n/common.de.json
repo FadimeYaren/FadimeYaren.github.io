@@ -1,15 +1,18 @@
 {
-    "subtitle": "Studentin der Informatik",
-    "nav_projects": "GitHub-Projekte",
-    "nav_blog": "Blog",
-    "toggle_theme_label": "Thema: Dunkel",
-    "btn_github": "Auf GitHub ansehen",
-    "btn_site": "Zur Website",
-    "footer": "© 2025 • Fadime Yaren Durmuş − Kontakt: fyarendurmus@gmail.com ✨",
-    "link_or_pdf": {
+  "subtitle": "Informatikingenieurin",
+  "nav_projects": "Portfolio",
+  "nav_blog": "Blog",
+  "toggle_theme_label": "Thema: Dunkel",
+  "btn_github": "Auf GitHub ansehen",
+  "btn_site": "Zur Website",
+  "footer": "© 2026 • Fadime Yaren Durmuş − Kontakt: fyarendurmus@gmail.com ✨",
+  "link_or_pdf": {
     "prefix": "Wenn sich die PDF-Datei nicht öffnen lässt,",
     "open_label": "in neuem Tab öffnen",
     "or": "oder",
     "download_label": "herunterladen"
-  }
+  },
+  "nav_games": "Spiele",
+  "portfolio_intro": "Entdecken Sie mein technisches Portfolio und meine GitHub-Projekte in Informatik, Softwareentwicklung und künstlicher Intelligenz.",
+  "blog_intro": "Beiträge von Fadime Yaren Durmuş zu Technik, Wissenschaft, Psychologie, Philosophie und Gedanken."
 }
