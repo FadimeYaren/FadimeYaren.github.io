@@ -1,15 +1,50 @@
 (function(){
   const STATE_KEY = 'fy_portfolio_state';
-  const state = JSON.parse(localStorage.getItem(STATE_KEY) || '{}');
-  const saveState = ()=>localStorage.setItem(STATE_KEY, JSON.stringify(state));
-  // JSON tabanlı i18n kullanan yeni sürüm
-  const applyThemeLang = async ()=>{
-    const theme = state.theme || 'dark';
-    document.body.classList.toggle('light', theme === 'light');
-    document.querySelectorAll('.toggle.theme').forEach(t => t.classList.toggle('light', theme === 'light'));
+  const languages = ['tr', 'en', 'de'];
+  const state = { theme: 'dark', lang: 'tr' };
 
-    const lang = state.lang || 'tr';
+  function saveState() {
+    try {
+      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    } catch {
+      // Keep controls usable in memory when storage is unavailable.
+    }
+  }
+
+  let raw;
+  try {
+    raw = localStorage.getItem(STATE_KEY);
+  } catch {
+    // A failed read must not overwrite an existing preference.
+  }
+  if (raw != null) {
+    try {
+      const saved = JSON.parse(raw);
+      if (saved?.theme === 'light') state.theme = 'light';
+      if (languages.includes(saved?.lang)) state.lang = saved.lang;
+      // The deferred announcements script also reads this record directly.
+      if (saved?.theme !== state.theme || saved?.lang !== state.lang) saveState();
+    } catch {
+      saveState();
+    }
+  }
+  document.documentElement.lang = state.lang;
+
+  function applyTheme() {
+    const light = state.theme === 'light';
+    document.documentElement.dataset.theme = state.theme;
+    document.body.classList.toggle('light', light);
+    document.querySelectorAll('.toggle.theme').forEach(button => {
+      button.classList.toggle('light', light);
+      button.setAttribute('aria-pressed', String(light));
+    });
+  }
+
+  async function applyLanguage() {
+    const { lang } = state;
+    const dir = 'ltr';
     document.documentElement.lang = lang;
+    document.documentElement.dir = dir;
 
     // buton işaretleri (TR→EN→DE arasında geçiş)
     document.querySelectorAll('.toggle.lang').forEach(t => {
@@ -39,13 +74,17 @@
       return {};
     }
 
-    // üstte:
-    const baseURL = document.querySelector('base')?.href || (new URL('.', location.href)).href;
-
     // sözlük fetch’leri:
     const common   = await loadJSON(new URL(`/data/i18n/common.${lang}.json`, location.origin).href);
+    if (lang !== state.lang) return;
+    document.querySelectorAll('.toggle.theme').forEach(button => {
+      const fallback = { tr: 'Açık tema', en: 'Light theme', de: 'Helles Design' };
+      button.setAttribute('aria-label', common?.toggle_theme_label || fallback[lang]);
+    });
     const pageDict = await loadJSON(new URL(`/data/i18n/${page}.${lang}.json`, location.origin).href);
 
+    // A later language selection may have finished loading first.
+    if (lang !== state.lang) return;
     const dict = {...common, ...pageDict};
 
     // sayfadaki [data-i18n] öğelerini güncelle
@@ -99,7 +138,7 @@
 
 
     // Dili diğer scriptlere bildir (örneğin announcements yeniden yüklesin)
-    document.dispatchEvent(new CustomEvent('i18n:lang-changed', { detail: { lang } }));
+    document.dispatchEvent(new CustomEvent('i18n:lang-changed', { detail: { lang, dir } }));
     hydrateLinkOrPdf();
 
   };
@@ -107,28 +146,26 @@
 
   document.addEventListener('DOMContentLoaded', async ()=>{
 
-    // toggles
-        // toggles
-    document.querySelector('.toggle.theme')?.addEventListener('click', async ()=>{
-      state.theme = (state.theme==='light'?'dark':'light');
-      saveState();
-      await applyThemeLang();
+    document.querySelectorAll('.toggle.theme .icon, .toggle.lang .face').forEach(el => {
+      el.setAttribute('aria-hidden', 'true');
+    });
+    document.querySelectorAll('.toggle.theme').forEach(button => {
+      button.addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        saveState();
+        applyTheme();
+      });
+    });
+    document.querySelectorAll('.toggle.lang').forEach(button => {
+      button.addEventListener('click', () => {
+        state.lang = languages[(languages.indexOf(state.lang) + 1) % languages.length];
+        saveState();
+        applyLanguage();
+      });
     });
 
-    // TR→EN→DE→TR dönüşümlü dil geçişi
-    function cycleLang(curr){
-      const langs = ['tr','en','de'];
-      const i = langs.indexOf(curr || 'tr');
-      return langs[(i + 1) % langs.length];
-    }
-    document.querySelector('.toggle.lang')?.addEventListener('click', async ()=>{
-      state.lang = cycleLang(state.lang);
-      saveState();
-      await applyThemeLang();
-    });
-
-    await applyThemeLang();
-
+    applyTheme();
+    await applyLanguage();
 
     // blog list filters
     const chips  = document.querySelectorAll('[data-chip]');
@@ -247,15 +284,11 @@
 
 })();
 
-
-
-
 // ========== BLOG.HTML'DEN BESLENEN BASIT RANDOM RECOMMENDER ========== //
 (async function(){
   // Blog listesi sayfasında veya hedef divler yoksa çalıştırma
   if (location.pathname.endsWith('/blog.html')) return;
-  const uiState = JSON.parse(localStorage.getItem('fy_portfolio_state') || '{}');
-  const lang = (uiState.lang || document.documentElement.lang || 'tr').toLowerCase();
+  const lang = document.documentElement.lang;
   const locale =
     lang === 'en' ? 'en-US' :
     lang === 'de' ? 'de-DE' : 'tr-TR';
@@ -345,8 +378,6 @@
     `;
   }
 })();
-
-
 
 // === MOBİL TOC AKORDEON ===
 const tocBox = document.querySelector('.toc');
