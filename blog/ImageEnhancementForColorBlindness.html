@@ -30,34 +30,45 @@
   <link rel="canonical" href="https://fadimeyaren.github.io/blog/ImageEnhancementForColorBlindness.html">
 </head>
 <body data-page="ImageEnhancementForColorBlindness">
-
-  <div class="floating-toggles" aria-label="Quick settings">
-    <button class="toggle lang" aria-label="Dil: Türkçe">
-      <div class="face tr">TR</div>
-      <div class="face en">EN</div>
-      <div class="face de">DE</div>
-    </button>
-    <button class="toggle theme" aria-label="Tema: Dark"><div class="track"><span class="icon">🌙</span><span class="icon">☀️</span></div><div class="knob" aria-hidden="true"></div></button>
-  </div>
+  <a class="skip-link" href="#main-content">İçeriğe atla</a>
 
   <div class="progress" aria-hidden="true"><div class="bar"></div></div>
 
   <div class="container">
-    <header class="header">
-      <div class="brand">
-        <h1 class="title">Fadime Yaren Durmuş</h1>
-        <p class="subtitle" data-i18n="subtitle">Bilgisayar Mühendisi</p>
-      </div>
+    <header class="header fyd-header">
+      <a class="brand" href="../games/">
+        <span class="fyd-brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <path d="M12 2.5 14.8 9.2 21.5 12 14.8 14.8 12 21.5 9.2 14.8 2.5 12 9.2 9.2Z"/>
+          </svg>
+        </span>
+        <span class="fyd-brand-text">
+          <span class="title">Fadime Yaren Durmuş</span>
+          <span class="subtitle" data-i18n="subtitle">Bilgisayar Mühendisi</span>
+        </span>
+      </a>
       <nav class="nav fyd-site-nav" aria-label="Site menüsü">
         <a href="../games/" data-i18n="nav_games">Oyunlar</a>
         <a href="../blog.html" class="active" aria-current="page" data-i18n="nav_blog">Blog</a>
         <a href="../projects.html" data-i18n="nav_projects">Portfolyo</a>
       </nav>
+      <div class="floating-toggles" role="group" aria-label="Hızlı ayarlar">
+        <button type="button" class="toggle lang" aria-label="Dil: Türkçe">
+          <div class="face tr">TR</div>
+          <div class="face en">EN</div>
+          <div class="face de">DE</div>
+        </button>
+        <button type="button" class="toggle theme" aria-label="Tema: Dark">
+          <div class="track"><span class="icon" aria-hidden="true">🌙</span><span class="icon" aria-hidden="true">☀️</span></div>
+          <div class="knob" aria-hidden="true"></div>
+        </button>
+      </div>
     </header>
 
-    <div class="breadcrumb"><a href="../blog.html">Blog</a> › <span>Akademik</span></div>
+    <main id="main-content" class="fyd-main" tabindex="-1">
+      <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="../blog.html" data-i18n="nav_blog">Blog</a> <span aria-hidden="true">›</span> <span>Akademik</span></nav>
 
-      <article class="pdf-wrap content" >
+      <article class="pdf-wrap">
         
         <header>
           <h1>Image Enhancement For Color Blindness</h1>
@@ -93,7 +104,7 @@
 
 
 
-        <span class="badge cat-dusunce">Akademik</span>
+        <span class="badge cat-akademik">Akademik</span>
         
 
         <aside id="side">
@@ -103,12 +114,21 @@
         </aside>
         
       </article>
-      
-      
+    </main>
 
-    <footer class="footer">© 2025 • Fadime Yaren Durmuş ✨</footer>
+    <footer class="footer fyd-footer">
+      <div class="fyd-footer-inner">
+        <p class="fyd-footer-copy">
+          <span class="fyd-footer-mark" aria-hidden="true">✦</span>
+          <span data-i18n="footer">© 2026 • Fadime Yaren Durmuş − İletişim: fyarendurmus@gmail.com ✨</span>
+        </p>
+        <nav class="fyd-footer-nav" aria-label="Alt menü">
+          <a href="../games/" data-i18n="nav_games">Oyunlar</a>
+          <a href="../blog.html" data-i18n="nav_blog">Blog</a>
+          <a href="../projects.html" data-i18n="nav_projects">Portfolyo</a>
+        </nav>
+      </div>
+    </footer>
   </div>
-
-  
 </body>
 </html>
