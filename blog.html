@@ -96,37 +96,44 @@
         <p class="fyd-section-intro" data-i18n="blog_intro">Fadime Yaren Durmuş’un mühendislik, bilim, psikoloji, felsefe ve düşünce yazıları.</p>
       </header>
       <div class="filters">
-        <div class="chips" role="group" aria-label="Kategoriler">
-          <button type="button" class="chip active" data-chip="all" aria-pressed="true" data-i18n="filter_all">Hepsi</button>
-          <button type="button" class="chip" data-chip="dusunce" aria-pressed="false" data-i18n="filter_dusunce">Düşünce</button>
-          <button type="button" class="chip" data-chip="akademik" aria-pressed="false" data-i18n="filter_akademik">Akademik</button>
-          <button type="button" class="chip" data-chip="muh" aria-pressed="false" data-i18n="filter_muh">Mühendislik</button>
+        <div class="fyd-filter-group fyd-filter-group--cats">
+          <span class="fyd-filter-label" id="filter-cat-label">Kategori</span>
+          <div class="chips" role="group" aria-labelledby="filter-cat-label">
+            <button type="button" class="chip active" data-chip="all" aria-pressed="true" data-i18n="filter_all">Hepsi</button>
+            <button type="button" class="chip" data-chip="dusunce" aria-pressed="false" data-i18n="filter_dusunce">Düşünce</button>
+            <button type="button" class="chip" data-chip="akademik" aria-pressed="false" data-i18n="filter_akademik">Akademik</button>
+            <button type="button" class="chip" data-chip="muh" aria-pressed="false" data-i18n="filter_muh">Mühendislik</button>
+          </div>
         </div>
 
-        <div class="search">
-          <input  id="search" type="search"
-                  data-i18n="search_placeholder"
-                  data-i18n-attr="placeholder aria-label"
-                  placeholder="Ara… (başlık, içerik, etiket)"
-                  aria-label="Blogda ara" />
+        <div class="fyd-filter-group fyd-filter-group--search">
+          <label class="fyd-filter-label" for="search">Ara</label>
+          <div class="search">
+            <input  id="search" type="search"
+                    data-i18n="search_placeholder"
+                    data-i18n-attr="placeholder aria-label"
+                    placeholder="Ara… (başlık, içerik, etiket)"
+                    aria-label="Blogda ara" />
+          </div>
         </div>
 
-        <div class="sort">
-          <span class="sort-trigger" aria-hidden="true">⇅</span>
-          <select id="sortBy"
-                  data-i18n="sort_label"
-                  data-i18n-attr="aria-label"
-                  aria-label="Sırala">
-            <option value="date:desc" data-i18n="sort_date_desc">Tarih (Yeni → Eski)</option>
-            <option value="date:asc" data-i18n="sort_date_asc">Tarih (Eski → Yeni)</option>
-            <option value="title:asc" data-i18n="sort_title_asc">Başlık (A→Z)</option>
-            <option value="title:desc" data-i18n="sort_title_desc">Başlık (Z→A)</option>
-            <option value="read:asc" data-i18n="sort_read_asc">Okuma (Kısa→Uzun)</option>
-            <option value="read:desc" data-i18n="sort_read_desc">Okuma (Uzun→Kısa)</option>
-          </select>
+        <div class="fyd-filter-group fyd-filter-group--sort">
+          <label class="fyd-filter-label" for="sortBy" data-i18n="sort_label">Sırala</label>
+          <div class="sort">
+            <span class="sort-trigger" aria-hidden="true">⇅</span>
+            <select id="sortBy"
+                    data-i18n="sort_label"
+                    data-i18n-attr="aria-label"
+                    aria-label="Sırala">
+              <option value="date:desc" data-i18n="sort_date_desc">Tarih (Yeni → Eski)</option>
+              <option value="date:asc" data-i18n="sort_date_asc">Tarih (Eski → Yeni)</option>
+              <option value="title:asc" data-i18n="sort_title_asc">Başlık (A→Z)</option>
+              <option value="title:desc" data-i18n="sort_title_desc">Başlık (Z→A)</option>
+              <option value="read:asc" data-i18n="sort_read_asc">Okuma (Kısa→Uzun)</option>
+              <option value="read:desc" data-i18n="sort_read_desc">Okuma (Uzun→Kısa)</option>
+            </select>
+          </div>
         </div>
-
-
       </div>
 
       <div class="grid" id="blog-grid">
@@ -137,6 +144,17 @@
                   data-title="Mühendisliğe Tanımsal Bir Giriş"
                   data-date="2025-10-19"
                   data-read="2">
+          <figure class="card-cover">
+            <img src="assets/img/blog/MuhendisligeTanimsalBirGiris.webp"
+                 width="1200" height="675"
+                 loading="eager" fetchpriority="high" decoding="async"
+                 data-i18n="cover_alt.MuhendisligeTanimsalBirGiris"
+                 data-i18n-attr="alt"
+                 alt="Yıldızlı mor gökyüzü ve sisli dağlar üzerinde süzülen, altın ışık çizgileriyle odak noktasına birleşen saydam kristal prizma illüstrasyonu.">
+          </figure>
+          <div class="fyd-card-kicker">
+            <span class="fyd-card-stats"><time datetime="2025-10-19">19.10.2025</time><span aria-hidden="true">·</span><span>2 dk</span></span>
+          </div>
 
           <h3 data-i18n="posts.MuhendisligeTanimsalBirGiris.title">Mühendisliğe Tanımsal Bir Giriş</h3>
           <p data-i18n="posts.MuhendisligeTanimsalBirGiris.desc">Mühendisliğin ne olduğunu ve bir problemi anlamanın neden en önemli adım olduğunu anlatan kısa bir yazıdır.</p>
@@ -154,6 +172,17 @@
                   data-title="Multi Robot Collaboration in a Grid-Based Environment Using Reinforcement Learning"
                   data-date="2025-05-29"
                   data-read="80">
+          <figure class="card-cover">
+            <img src="assets/img/blog/MultiRobotCollaborationInAGridBasedEnvironmentUsingReinforcementLearning.webp"
+                 width="1200" height="675"
+                 loading="lazy" decoding="async"
+                 data-i18n="cover_alt.MultiRobotCollaborationInAGridBasedEnvironmentUsingReinforcementLearning"
+                 data-i18n-attr="alt"
+                 alt="Yıldızlı gece altında camgöbeği ve mor vitray kareli izometrik avluda ışıklı yollar boyunca uyumlu hareket eden üç küçük stilize robot illüstrasyonu.">
+          </figure>
+          <div class="fyd-card-kicker">
+            <span class="fyd-card-stats"><time datetime="2025-05-29">29.05.2025</time><span aria-hidden="true">·</span><span>80 dk</span></span>
+          </div>
 
           <h3 data-i18n="posts.MultiRobotCollaborationInAGridBasedEnvironmentUsingReinforcementLearning.title">Multi Robot Collaboration in a Grid-Based Environment Using Reinforcement Learning</h3>
           <p data-i18n="posts.MultiRobotCollaborationInAGridBasedEnvironmentUsingReinforcementLearning.desc">Bu çalışma, bir ızgara tabanlı mutfak simülasyonunda birden fazla robotun pekiştirmeli öğrenme (özellikle Q-Learning) kullanarak birlikte çalışmayı öğrenmesini ve görev paylaşımı yoluyla hamburger üretimini hedefleyen bir sistem tasarımını anlatmaktadır.</p>
@@ -171,6 +200,17 @@
                   data-title="Bireyin Kendi Sınırlarını Belirleme Özgürlüğü"
                   data-date="2025-02-25"
                   data-read="2">
+          <figure class="card-cover">
+            <img src="assets/img/blog/BireyinKendiSinirlariniBelirlemeOzgurlugu.webp"
+                 width="1200" height="675"
+                 loading="lazy" decoding="async"
+                 data-i18n="cover_alt.BireyinKendiSinirlariniBelirlemeOzgurlugu"
+                 data-i18n-attr="alt"
+                 alt="Alacakaranlık orman açıklığında etrafını çevreleyen parıltılı prizmatik ışık çemberinin içinde dingin biçimde duran yalnız yolcu silueti.">
+          </figure>
+          <div class="fyd-card-kicker">
+            <span class="fyd-card-stats"><time datetime="2025-02-25">25.02.2025</time><span aria-hidden="true">·</span><span>2 dk</span></span>
+          </div>
 
           <h3 data-i18n="posts.BireyinKendiSinirlariniBelirlemeOzgurlugu.title">Bireyin Kendi Sınırlarını Belirleme Özgürlüğü</h3>
           <p data-i18n="posts.BireyinKendiSinirlariniBelirlemeOzgurlugu.desc">Bu metin, bireyin özgürlüğünün ve kimliğinin, kendi kararlarını dış baskılardan bağımsız biçimde alabilme yetisinde yattığını vurgular.</p>
@@ -188,6 +228,17 @@
                   data-title="Korku Kültürü ve Değerler Kültürü Nedir?"
                   data-date="2025-02-05"
                   data-read="3">
+          <figure class="card-cover">
+            <img src="assets/img/blog/KorkuKulturuVeDegerlerKulturuNedir.webp"
+                 width="1200" height="675"
+                 loading="lazy" decoding="async"
+                 data-i18n="cover_alt.KorkuKulturuVeDegerlerKulturuNedir"
+                 data-i18n-attr="alt"
+                 alt="Solda sisli gölgeli taş kemerlerden sağda güneşli, çiçek açmış vadiye ve özgürce uçan beyaz kuşlara açılan vitray üsluplu suluboya manzara.">
+          </figure>
+          <div class="fyd-card-kicker">
+            <span class="fyd-card-stats"><time datetime="2025-02-05">05.02.2025</time><span aria-hidden="true">·</span><span>3 dk</span></span>
+          </div>
 
           <h3 data-i18n="posts.KorkuKulturuVeDegerlerKulturuNedir.title">Korku Kültürü ve Değerler Kültürü Nedir?</h3>
           <p data-i18n="posts.KorkuKulturuVeDegerlerKulturuNedir.desc">Bu metin, Doğan Cüceloğlu’nun tanımladığı “korku kültürü”nün bireyleri baskı ve güvensizlik içinde tutarken, “değerler kültürü”nün özgürlük, güven ve toplumsal gelişimi teşvik eden bir yaşam biçimi sunduğunu anlatır.</p>
@@ -205,6 +256,17 @@
                   data-title="Sen Özgürsün, Başkasının Çizdiği Çerçevenin İçine Sığmazsın"
                   data-date="2025-02-02"
                   data-read="1">
+          <figure class="card-cover">
+            <img src="assets/img/blog/SenOzgursunBaskasininCizdigiCerceveninIcineSigmazsin.webp"
+                 width="1200" height="675"
+                 loading="lazy" decoding="async"
+                 data-i18n="cover_alt.SenOzgursunBaskasininCizdigiCerceveninIcineSigmazsin"
+                 data-i18n-attr="alt"
+                 alt="Yıldızlı mor-pembe gökyüzünde kenarlarından kırılan süslü cam çerçevenin dışına doğru özgürce süzülen suluboya kelebekler, çiçek yaprakları ve gökkuşağı ışıkları.">
+          </figure>
+          <div class="fyd-card-kicker">
+            <span class="fyd-card-stats"><time datetime="2025-02-02">02.02.2025</time><span aria-hidden="true">·</span><span>1 dk</span></span>
+          </div>
 
           <h3 data-i18n="posts.SenOzgursunBaskasininCizdigiCerceveninIcineSigmazsin.title">Sen Özgürsün, Başkasının Çizdiği Çerçevenin İçine Sığmazsın</h3>
           <p data-i18n="posts.SenOzgursunBaskasininCizdigiCerceveninIcineSigmazsin.desc">Bu metin, bireyin başkalarının kalıplarına uymadan, kendi düşünce, etik ve mantık çerçevesinde özgürce yaşama ve kendini gerçekleştirme hakkını vurgular.</p>
@@ -222,6 +284,17 @@
                   data-title="Kendini Tanımlama Özgürlüğü"
                   data-date="2025-01-08"
                   data-read="4">
+          <figure class="card-cover">
+            <img src="assets/img/blog/KendiniTanimlamaOzgurlugu.webp"
+                 width="1200" height="675"
+                 loading="lazy" decoding="async"
+                 data-i18n="cover_alt.KendiniTanimlamaOzgurlugu"
+                 data-i18n-attr="alt"
+                 alt="Aurora ışıklarıyla parlayan yıldızlı mor gökyüzü altındaki durgun göl kıyısında suyun prizmatik yansımalarını izleyen siluet.">
+          </figure>
+          <div class="fyd-card-kicker">
+            <span class="fyd-card-stats"><time datetime="2025-01-08">08.01.2025</time><span aria-hidden="true">·</span><span>4 dk</span></span>
+          </div>
 
           <h3 data-i18n="posts.KendiniTanimlamaOzgurlugu.title">Kendini Tanımlama Özgürlüğü</h3>
           <p data-i18n="posts.KendiniTanimlamaOzgurlugu.desc">Bu metin, bireyin toplumsal rollerin ve dış tanımlamaların ötesine geçerek kendi özünü, kimliğini ve varoluşunu özgürce keşfetme sürecini anlatır.</p>
@@ -239,6 +312,17 @@
                   data-title="İyileşmenin Yolu"
                   data-date="2025-01-01"
                   data-read="5">
+          <figure class="card-cover">
+            <img src="assets/img/blog/IyilesmeninYolu.webp"
+                 width="1200" height="675"
+                 loading="lazy" decoding="async"
+                 data-i18n="cover_alt.IyilesmeninYolu"
+                 data-i18n-attr="alt"
+                 alt="Yağmur sonrası altın sabah güneşinin sızdığı orman patikasında yosunlu taşlar arasından filizlenen mor ve pembe kır çiçekleri suluboya illüstrasyonu.">
+          </figure>
+          <div class="fyd-card-kicker">
+            <span class="fyd-card-stats"><time datetime="2025-01-01">01.01.2025</time><span aria-hidden="true">·</span><span>5 dk</span></span>
+          </div>
 
           <h3 data-i18n="posts.IyilesmeninYolu.title">İyileşmenin Yolu</h3>
           <p data-i18n="posts.IyilesmeninYolu.desc">Bu metin, travmaların sadece psikolojik değil fizyolojik kökenleri olduğunu vurgulayarak, bastırmak yerine duyguları ifade etmenin ve harekete geçmenin iyileşme ve özgürleşmenin temel yolu olduğunu anlatır.</p>
@@ -256,6 +340,17 @@
                   data-title="Fikir Tohumlarını Doğru Seçmek"
                   data-date="2024-02-01"
                   data-read="1">
+          <figure class="card-cover">
+            <img src="assets/img/blog/FikirTohumlariniDogruSecmek.webp"
+                 width="1200" height="675"
+                 loading="lazy" decoding="async"
+                 data-i18n="cover_alt.FikirTohumlariniDogruSecmek"
+                 data-i18n-attr="alt"
+                 alt="Yosunlu toprakta fener gibi parlayan saydam kristal tohumların filizlenip şafak gökyüzüne doğru ışıklı çiçekler açtığı suluboya sahne.">
+          </figure>
+          <div class="fyd-card-kicker">
+            <span class="fyd-card-stats"><time datetime="2024-02-01">01.02.2024</time><span aria-hidden="true">·</span><span>1 dk</span></span>
+          </div>
 
           <h3 data-i18n="posts.FikirTohumlariniDogruSecmek.title">Fikir Tohumlarını Doğru Seçmek</h3>
           <p data-i18n="posts.FikirTohumlariniDogruSecmek.desc">Bu metin, problemlerin kökeninin zihinde başladığını vurgulayarak, sağlıklı düşüncenin, doğru problem tanımının ve bilinçli fikirlerin bireysel ve toplumsal iyiliğin temelini oluşturduğunu anlatır.</p>
@@ -275,6 +370,17 @@
                   data-title="Ciddiyetle Heyecan ve Coşku İçerisinde Yaşanabilir mi?"
                   data-date="2023-09-20"
                   data-read="5">
+          <figure class="card-cover">
+            <img src="assets/img/blog/CiddiyetleHeyecanVeCoskuIcerisindeYasanabilirMi.webp"
+                 width="1200" height="675"
+                 loading="lazy" decoding="async"
+                 data-i18n="cover_alt.CiddiyetleHeyecanVeCoskuIcerisindeYasanabilirMi"
+                 data-i18n-attr="alt"
+                 alt="Pastel bulut denizinin üzerindeki mor dağ zirvesinde sıcak altın fenerini kaldırarak yıldızlı gece ile gün doğumunun kesişimini izleyen yolcu.">
+          </figure>
+          <div class="fyd-card-kicker">
+            <span class="fyd-card-stats"><time datetime="2023-09-20">20.09.2023</time><span aria-hidden="true">·</span><span>5 dk</span></span>
+          </div>
 
           <h3 data-i18n="posts.CiddiyetleHeyecanVeCoskuIcerisindeYasanabilirMi.title">Ciddiyetle Heyecan ve Coşku İçerisinde Yaşanabilir mi?</h3>
           <p data-i18n="posts.CiddiyetleHeyecanVeCoskuIcerisindeYasanabilirMi.desc">Bu metin, ciddiyetin mutsuzlukla özdeşleştirilmesinin yanlış olduğunu, aslında insanın değerlerine bağlı, bilinçli ve sorumlu bir yaşam sürerken de coşkulu ve mutlu olabileceğini anlatır.</p>
@@ -292,6 +398,17 @@
                   data-title="Tanımların Ötesi"
                   data-date="2023-08-26"
                   data-read="2">
+          <figure class="card-cover">
+            <img src="assets/img/blog/TanimlarinOtesi.webp"
+                 width="1200" height="675"
+                 loading="lazy" decoding="async"
+                 data-i18n="cover_alt.TanimlarinOtesi"
+                 data-i18n-attr="alt"
+                 alt="Çiçekli açık çayırda duran ve üst kısımları pastel bulutlarla güneş ışığına karışarak çözülen yarı saydam vitray kemer kapı illüstrasyonu.">
+          </figure>
+          <div class="fyd-card-kicker">
+            <span class="fyd-card-stats"><time datetime="2023-08-26">26.08.2023</time><span aria-hidden="true">·</span><span>2 dk</span></span>
+          </div>
 
           <h3 data-i18n="posts.TanimlarinOtesi.title">Tanımların Ötesi</h3>
           <p data-i18n="posts.TanimlarinOtesi.desc">Bu metin, kendimizi ve duygularımızı tanımlamanın hem özgürleştirici hem de sınırlayıcı olabileceğini, tanımların bazen kimliğimizi kısıtlarken bazen de kendimizi ve korkularımızı anlamamıza yardımcı olduğunu anlatır.</p>
@@ -310,6 +427,17 @@
                   data-title="Bilim İnsanı"
                   data-date="2023-03-23"
                   data-read="3">
+          <figure class="card-cover">
+            <img src="assets/img/blog/BilimInsani.webp"
+                 width="1200" height="675"
+                 loading="lazy" decoding="async"
+                 data-i18n="cover_alt.BilimInsani"
+                 data-i18n-attr="alt"
+                 alt="Yıldızlı takımyıldızlar altında pirinç usturlap halkaları, parlak ışık küresi ve yansımalı havuzuyla açık hava göksel gözlemevi bahçesi illüstrasyonu.">
+          </figure>
+          <div class="fyd-card-kicker">
+            <span class="fyd-card-stats"><time datetime="2023-03-23">23.03.2023</time><span aria-hidden="true">·</span><span>3 dk</span></span>
+          </div>
 
           <h3 data-i18n="posts.BilimInsani.title">Bilim İnsanı</h3>
           <p data-i18n="posts.BilimInsani.desc">Bu metin, geçmişten gelen düşünce ve ifadelerin nedenlerinin unutulmasının toplumsal adaletsizliklere yol açtığını, bu yüzden kural ve dilin çağın koşullarına göre güncellenmesi gerektiğini vurgular.</p>
@@ -327,6 +455,17 @@
                   data-title="Mobbing Nedir?"
                   data-date="2022-05-02"
                   data-read="6">
+          <figure class="card-cover">
+            <img src="assets/img/blog/MobbingNedir.webp"
+                 width="1200" height="675"
+                 loading="lazy" decoding="async"
+                 data-i18n="cover_alt.MobbingNedir"
+                 data-i18n-attr="alt"
+                 alt="Koyu mor fırtına bulutlarının arasından süzülen sıcak altın ve berrak camgöbeği vitray ışık huzmelerinin yamaçtaki çiçekleri aydınlattığı sahne.">
+          </figure>
+          <div class="fyd-card-kicker">
+            <span class="fyd-card-stats"><time datetime="2022-05-02">02.05.2022</time><span aria-hidden="true">·</span><span>6 dk</span></span>
+          </div>
 
           <h3 data-i18n="posts.MobbingNedir.title">Mobbing Nedir?</h3>
           <p data-i18n="posts.MobbingNedir.desc">Bu metin, mobbingin iş ve sosyal ortamlarda görülen sistematik bir psikolojik taciz olduğunu, bireyleri ve toplumu olumsuz etkileyen bu döngünün ancak farkındalık, dayanışma ve bilinçli tepkiyle kırılabileceğini anlatır.</p>
@@ -344,6 +483,17 @@
                   data-title="Neden küfre hayır?"
                   data-date="2022-04-21"
                   data-read="3">
+          <figure class="card-cover">
+            <img src="assets/img/blog/NedenKufreHayir.webp"
+                 width="1200" height="675"
+                 loading="lazy" decoding="async"
+                 data-i18n="cover_alt.NedenKufreHayir"
+                 data-i18n-attr="alt"
+                 alt="Soldaki koyu sivri cam parçalarının prizmatik ışıkla yumuşak pastel çiçek yapraklarına dönüşerek sağdaki güneşli bahçeye yayıldığı suluboya illüstrasyon.">
+          </figure>
+          <div class="fyd-card-kicker">
+            <span class="fyd-card-stats"><time datetime="2022-04-21">21.04.2022</time><span aria-hidden="true">·</span><span>3 dk</span></span>
+          </div>
 
           <h3 data-i18n="posts.NedenKufreHayir.title">Neden küfre hayır?</h3>
           <p data-i18n="posts.NedenKufreHayir.desc">Bu metin, toplumsal eşitsizliklerin ve şiddetin kökeninde dilde yerleşmiş cinsiyetçi ve ayrımcı ifadelerin bulunduğunu, bu nedenle güvenli ve adil bir toplum için dilin bilinçli ve saygılı şekilde kullanılmasının zorunlu olduğunu vurgular.</p>
@@ -361,6 +511,17 @@
                   data-title="Image Enhancement For Color Blindness"
                   data-date="2024-12-23"
                   data-read="140">
+          <figure class="card-cover">
+            <img src="assets/img/blog/ImageEnhancementForColorBlindness.webp"
+                 width="1200" height="675"
+                 loading="lazy" decoding="async"
+                 data-i18n="cover_alt.ImageEnhancementForColorBlindness"
+                 data-i18n-attr="alt"
+                 alt="Vitray biçiminde bir göz, ışığı gökkuşağı renklerine ayıran kristal prizma ve renkli yapraklar.">
+          </figure>
+          <div class="fyd-card-kicker">
+            <span class="fyd-card-stats"><time datetime="2024-12-23">23.12.2024</time><span aria-hidden="true">·</span><span>140 dk</span></span>
+          </div>
 
           <h3 data-i18n="posts.ImageEnhancementForColorBlindness.title">Image Enhancement For Color Blindness</h3>
           <p data-i18n="posts.ImageEnhancementForColorBlindness.desc">Bu makale, renk körlüğü yaşayan bireylerin görsel algısını iyileştirmek amacıyla geliştirilen çeşitli görüntü iyileştirme algoritmalarını (örneğin LMS Daltonization, CBFS, LAB Color Corrector ve Shifting Color) inceleyerek, bu tekniklerin görsel farkındalık ve renk ayrımını artırmadaki etkilerini değerlendirir.</p>
