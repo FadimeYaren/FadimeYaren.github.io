@@ -137,6 +137,21 @@
     });
 
 
+    const dates = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeZone: 'UTC' });
+    document.querySelectorAll('[data-card][data-date][data-read]').forEach(card => {
+      const date = card.querySelector('time[datetime]');
+      const minutes = card.querySelector('[data-card-minutes]');
+      if (date) date.textContent = dates.format(new Date(card.dataset.date));
+      if (minutes && dict.card_minutes) minutes.textContent = dict.card_minutes.replace('{n}', card.dataset.read);
+    });
+
+    const metaTime = document.querySelector('[data-reading-time]');
+    if (metaTime && dict.reading_time) {
+      const text = document.querySelector('.content')?.innerText || '';
+      const minutes = Math.max(1, Math.round(text.trim().split(/\s+/).length / 200));
+      metaTime.textContent = dict.reading_time.replace('{n}', minutes);
+    }
+
     // Dili diğer scriptlere bildir (örneğin announcements yeniden yüklesin)
     document.dispatchEvent(new CustomEvent('i18n:lang-changed', { detail: { lang, dir } }));
     hydrateLinkOrPdf();
@@ -344,14 +359,6 @@
       }
       document.addEventListener('scroll', highlightActive, {passive:true});
       highlightActive();
-    }
-    // reading time
-    const metaTime = document.querySelector('[data-reading-time]');
-    if (metaTime){
-      const text = document.querySelector('.content')?.innerText || '';
-      const words = text.trim().split(/\s+/).length;
-      const mins = Math.max(1, Math.round(words / 200));
-      metaTime.textContent = mins + ' dk okuma';
     }
     // share copy
     document.querySelector('[data-share]')?.addEventListener('click', async ()=>{
