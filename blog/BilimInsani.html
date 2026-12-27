@@ -34,7 +34,7 @@
 
 
 <body data-page="BilimInsani">
-  <a class="skip-link" href="#main-content">İçeriğe atla</a>
+  <a class="skip-link" href="#main-content" data-i18n="skip_to_content">İçeriğe atla</a>
 
   <div class="progress" aria-hidden="true"><div class="bar"></div></div>
 
@@ -51,12 +51,12 @@
           <span class="subtitle" data-i18n="subtitle">Bilgisayar Mühendisi</span>
         </span>
       </a>
-      <nav class="nav fyd-site-nav" aria-label="Site menüsü">
+      <nav class="nav fyd-site-nav" aria-label="Site menüsü" data-i18n="site_nav_label" data-i18n-attr="aria-label">
         <a href="../games/" data-i18n="nav_games">Oyunlar</a>
         <a href="../blog.html" class="active" aria-current="page" data-i18n="nav_blog">Blog</a>
         <a href="../projects.html" data-i18n="nav_projects">Portfolyo</a>
       </nav>
-      <div class="floating-toggles" role="group" aria-label="Hızlı ayarlar">
+      <div class="floating-toggles" role="group" aria-label="Hızlı ayarlar" data-i18n="quick_settings_label" data-i18n-attr="aria-label">
         <button type="button" class="toggle lang" aria-label="Dil: Türkçe">
           <div class="face tr">TR</div>
           <div class="face en">EN</div>
@@ -70,12 +70,12 @@
     </header>
 
     <main id="main-content" class="fyd-main" tabindex="-1">
-      <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="../blog.html" data-i18n="nav_blog">Blog</a> <span aria-hidden="true">›</span> <span>Düşünce</span></nav>
+      <nav class="breadcrumb" aria-label="Sayfa yolu" data-i18n="breadcrumb_label" data-i18n-attr="aria-label"><a href="../blog.html" data-i18n="nav_blog">Blog</a> <span aria-hidden="true">›</span> <span>Düşünce</span></nav>
 
       <section class="post">
       <aside class="toc">
-          <h3>İçindekiler</h3>
-          <nav></nav>
+          <h3><button type="button" class="fyd-toc-toggle" data-toc-toggle aria-controls="article-toc" aria-expanded="false" data-i18n="toc_label">İçindekiler</button></h3>
+          <nav id="article-toc" aria-label="İçindekiler" data-i18n="toc_label" data-i18n-attr="aria-label"></nav>
         </aside>
 
       <article>
@@ -110,7 +110,7 @@
 
       </article>
 
-      <section class="home-section fyd-post-announcements" aria-label="Duyurular">
+      <section class="home-section fyd-post-announcements" aria-label="Duyurular" data-i18n="announcements_label" data-i18n-attr="aria-label">
           <h2 class="section-title" data-i18n="announcements">Duyurular</h2>
           <div id="announcements" class="announcements" data-limit="3" aria-live="polite"></div>
         </section>
@@ -123,7 +123,7 @@
           <span class="fyd-footer-mark" aria-hidden="true">✦</span>
           <span data-i18n="footer">© 2026 • Fadime Yaren Durmuş − İletişim: fyarendurmus@gmail.com ✨</span>
         </p>
-        <nav class="fyd-footer-nav" aria-label="Alt menü">
+        <nav class="fyd-footer-nav" aria-label="Alt menü" data-i18n="footer_nav_label" data-i18n-attr="aria-label">
           <a href="../games/" data-i18n="nav_games">Oyunlar</a>
           <a href="../blog.html" data-i18n="nav_blog">Blog</a>
           <a href="../projects.html" data-i18n="nav_projects">Portfolyo</a>
