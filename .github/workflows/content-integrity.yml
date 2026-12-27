@@ -24,8 +24,30 @@ jobs:
       - name: Show runner Python version
         run: python3 --version
 
-      - name: Verify current blog content
-        run: python3 -B tests/content_integrity/check.py
+      # TEMPORARY NEGATIVE CONTROL — NEVER MERGE THIS BRANCH.
+      - name: Verify deliberately changed content in temporary copy
+        shell: bash
+        run: |
+          set -euo pipefail
+          probe="$(mktemp -d)"
+          trap 'rm -rf -- "$probe"' EXIT
+          mkdir -p "$probe/assets"
+          cp -R blog "$probe/"
+          cp blog.html "$probe/"
+          cp -R assets/pdfs "$probe/assets/"
+          python3 -B - "$probe" <<'PY'
+          import sys
+          from pathlib import Path
+
+          page = Path(sys.argv[1]) / "blog" / "BilimInsani.html"
+          original = page.read_text(encoding="utf-8")
+          old = "<h1>Bilim İnsanı"
+          if old not in original:
+              raise RuntimeError("Negative fixture setup failed: expected heading absent")
+          page.write_text(original.replace(old, "<h1>WEB-010 NEGATIVE TEST", 1), encoding="utf-8")
+          print("Negative fixture prepared in temporary directory; original sources untouched.")
+          PY
+          python3 -B tests/content_integrity/check.py --root "$probe"
 
       - name: Run content integrity regression tests
         run: python3 -B -m unittest discover -s tests/content_integrity -v
