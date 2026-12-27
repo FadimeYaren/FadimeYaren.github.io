@@ -1,4 +1,11 @@
 {
+  "skip_to_content": "Skip to content",
+  "site_nav_label": "Site navigation",
+  "quick_settings_label": "Quick settings",
+  "breadcrumb_label": "Breadcrumb",
+  "footer_nav_label": "Footer navigation",
+  "toc_label": "Table of contents",
+  "announcements_label": "Announcements",
   "subtitle": "Computer Engineer",
   "nav_projects": "Portfolio",
   "nav_blog": "Blog",

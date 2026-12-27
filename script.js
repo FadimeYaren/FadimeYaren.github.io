@@ -144,6 +144,59 @@
   };
 
 
+  function setupToc(nav, hasLinks) {
+    const box = nav.closest('.toc');
+    box.hidden = !hasLinks;
+    if (!hasLinks) return;
+
+    const button = box.querySelector('button[data-toc-toggle]');
+    const toggle = button || box.querySelector('h3');
+    if (!toggle) return;
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    nav.id ||= 'article-toc';
+
+    function setOpen(open) {
+      box.classList.toggle('open', open);
+      nav.hidden = !open;
+      if (button || !desktop.matches) {
+        toggle.setAttribute('aria-controls', nav.id);
+        toggle.setAttribute('aria-expanded', String(open));
+      } else {
+        toggle.removeAttribute('aria-controls');
+        toggle.removeAttribute('aria-expanded');
+      }
+    }
+
+    function syncMode() {
+      if (button) {
+        button.disabled = desktop.matches;
+      } else if (desktop.matches) {
+        toggle.removeAttribute('role');
+        toggle.removeAttribute('tabindex');
+      } else {
+        toggle.setAttribute('role', 'button');
+        toggle.tabIndex = 0;
+      }
+      if (!desktop.matches && nav.contains(document.activeElement)) toggle.focus();
+      setOpen(desktop.matches);
+    }
+
+    function activate() {
+      if (!desktop.matches) setOpen(nav.hidden);
+    }
+    toggle.addEventListener('click', activate);
+    if (!button) {
+      toggle.addEventListener('keydown', event => {
+        if (!desktop.matches && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          activate();
+        }
+      });
+    }
+    desktop.addEventListener('change', syncMode);
+    syncMode();
+  }
+
   document.addEventListener('DOMContentLoaded', async ()=>{
 
     document.querySelectorAll('.toggle.theme .icon, .toggle.lang .face').forEach(el => {
@@ -220,11 +273,29 @@
       });
     }
 
-    chips.forEach(ch=>ch.addEventListener('click', ()=>{
-      chips.forEach(c=>c.classList.remove('active'));
-      ch.classList.add('active');
-      applyFilters();
-    }));
+    function selectCategory(selected) {
+      chips.forEach(chip => {
+        const active = chip === selected;
+        chip.classList.toggle('active', active);
+        chip.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    // Support the previous tab markup until all pages use native buttons.
+    if (chips.length) {
+      chips[0].closest('[role="tablist"]')?.setAttribute('role', 'group');
+      selectCategory(document.querySelector('[data-chip].active') || chips[0]);
+      chips.forEach(chip => {
+        if (chip.getAttribute('role') === 'tab') {
+          chip.removeAttribute('role');
+          chip.removeAttribute('aria-selected');
+        }
+        chip.addEventListener('click', () => {
+          selectCategory(chip);
+          applyFilters();
+        });
+      });
+    }
     if (search) search.addEventListener('input', applyFilters);
     if (sortBySel) sortBySel.addEventListener('change', applyFilters);
 
@@ -232,18 +303,23 @@
 
     // blog post enhancements
     const progressBar = document.querySelector('.progress .bar');
-    if (progressBar){
-      const onScroll = ()=>{
-        const el = document.querySelector('.post article');
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const total = el.scrollHeight - window.innerHeight + rect.top;
-        const scrolled = Math.min(Math.max(window.scrollY - (el.offsetTop-20), 0), total);
-        const pct = total>0 ? (scrolled/total)*100 : 0;
-        progressBar.style.width = pct + '%';
-      };
-      document.addEventListener('scroll', onScroll, {passive:true});
-      onScroll();
+    const article = document.querySelector('.post article');
+    if (progressBar && article) {
+      function updateProgress() {
+        const rect = article.getBoundingClientRect();
+        const start = window.scrollY + rect.top;
+        const range = rect.height - window.innerHeight;
+        const offset = window.scrollY - start;
+        // A short article is complete as soon as its bottom is in view.
+        const fraction = range > 0 ? offset / range : Number(rect.bottom <= window.innerHeight);
+        progressBar.style.width = Math.min(1, Math.max(0, fraction)) * 100 + '%';
+      }
+      document.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+      const observer = new ResizeObserver(updateProgress);
+      observer.observe(article);
+      observer.observe(document.body);
+      updateProgress();
     }
     // TOC build
     const tocNav = document.querySelector('.toc nav');
@@ -259,6 +335,7 @@
         tocNav.appendChild(a);
       });
       const anchorEls = tocNav.querySelectorAll('a');
+      setupToc(tocNav, anchorEls.length > 0);
       function highlightActive(){
         let idx = 0;
         headings.forEach((h,i)=>{ if (h.getBoundingClientRect().top < 120) idx = i; });
@@ -378,33 +455,3 @@
     `;
   }
 })();
-
-// === MOBİL TOC AKORDEON ===
-const tocBox = document.querySelector('.toc');
-if (tocBox){
-  const tocTitle = tocBox.querySelector('h3');
-  // Başlangıç: mobilde kapalı, tablette/açıkta açık kalsın
-  const setTocMode = ()=>{
-    if (window.innerWidth <= 1024){
-      tocBox.classList.remove('open');   // kapalı başlasın
-      tocTitle.setAttribute('role','button');
-      tocTitle.setAttribute('tabindex','0');
-    } else {
-      tocBox.classList.add('open');      // masaüstünde hep açık
-      tocTitle.removeAttribute('role');
-      tocTitle.removeAttribute('tabindex');
-    }
-  };
-  setTocMode();
-  window.addEventListener('resize', setTocMode);
-
-  const toggle = ()=> {
-    if (window.innerWidth <= 1024){
-      tocBox.classList.toggle('open');
-    }
-  };
-  tocTitle?.addEventListener('click', toggle);
-  tocTitle?.addEventListener('keydown', e=>{
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
-  });
-}
