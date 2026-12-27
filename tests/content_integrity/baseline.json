@@ -1,0 +1,117 @@
+{
+  "commit": "556adb1523bd58b76022375fef1efa51952173ab",
+  "articles": {
+    "blog/BilimInsani.html": {
+      "card": "Bilim İnsanı",
+      "data_title": "Bilim İnsanı",
+      "title": "Bilim İnsanı | Blog",
+      "h1": "Bilim İnsanı",
+      "body_sha256": "8b99a84e0f2e9bc4cf3f5f7f0c658d3a311d2ecb2a859b03450974be272595e7",
+      "body_chars": 4630
+    },
+    "blog/BireyinKendiSinirlariniBelirlemeOzgurlugu.html": {
+      "card": "Bireyin Kendi Sınırlarını Belirleme Özgürlüğü",
+      "data_title": "Bireyin Kendi Sınırlarını Belirleme Özgürlüğü",
+      "title": "Bireyin Kendi Sınırlarını Belirleme Özgürlüğü | Blog",
+      "h1": "Bireyin Kendi Sınırlarını Belirleme Özgürlüğü",
+      "body_sha256": "7d48faa6a2c7273e546d11b344568941aee534b32f66cc63cfaecf8ffbee48ab",
+      "body_chars": 2408
+    },
+    "blog/CiddiyetleHeyecanVeCoskuIcerisindeYasanabilirMi.html": {
+      "card": "Ciddiyetle Heyecan ve Coşku İçerisinde Yaşanabilir mi?",
+      "data_title": "Ciddiyetle Heyecan ve Coşku İçerisinde Yaşanabilir mi?",
+      "title": "Ciddiyetle Heyecan ve Coşku İçerisinde Yaşanabilir mi? | Blog",
+      "h1": "Ciddiyetle Heyecan ve Coşku İçerisinde Yaşanabilir mi?",
+      "body_sha256": "9019fac5fdf362d6e73cb093d187df20156c7b11e97753362bc1a23914b0b893",
+      "body_chars": 7519
+    },
+    "blog/FikirTohumlariniDogruSecmek.html": {
+      "card": "Fikir Tohumlarını Doğru Seçmek",
+      "data_title": "Fikir Tohumlarını Doğru Seçmek",
+      "title": "Fikir Tohumlarını Doğru Seçmek | Blog",
+      "h1": "Fikir Tohumlarını Doğru Seçmek",
+      "body_sha256": "5e444ffe1c44138ef66f303adab49818b524ee6292380b751a845216637a2f30",
+      "body_chars": 2062
+    },
+    "blog/ImageEnhancementForColorBlindness.html": {
+      "card": "Image Enhancement For Color Blindness",
+      "data_title": "Image Enhancement For Color Blindness",
+      "title": "Image Enhancement For Color Blindness | Blog",
+      "h1": "Image Enhancement For Color Blindness",
+      "pdf": "assets/pdfs/Image Enhancement For Color Blindness.pdf",
+      "pdf_sha256": "e9ae1d857774244175c748389993ef1206d2c4854c12bcd38e277a6ec110f2d2"
+    },
+    "blog/IyilesmeninYolu.html": {
+      "card": "İyileşmenin Yolu",
+      "data_title": "İyileşmenin Yolu",
+      "title": "İyileşmenin Yolu | Blog",
+      "h1": "İyileşmenin Yolu",
+      "body_sha256": "b1bc88e47182846eb5023785c1ce74d6d25d759197452cf8e9e26b2018e15082",
+      "body_chars": 8203
+    },
+    "blog/KendiniTanimlamaOzgurlugu.html": {
+      "card": "Kendini Tanımlama Özgürlüğü",
+      "data_title": "Kendini Tanımlama Özgürlüğü",
+      "title": "Kendini Tanımlama Özgürlüğü | Blog",
+      "h1": "Kendini Tanımlama Özgürlüğü",
+      "body_sha256": "975f70c9060926763585e98c221c4565dbb865916ca6f1d9bbcd739e09f9a2c1",
+      "body_chars": 6218
+    },
+    "blog/KorkuKulturuVeDegerlerKulturuNedir.html": {
+      "card": "Korku Kültürü ve Değerler Kültürü Nedir?",
+      "data_title": "Korku Kültürü ve Değerler Kültürü Nedir?",
+      "title": "Korku Kültürü ve Değerler Kültürü Nedir? | Blog",
+      "h1": "Korku Kültürü ve Değerler Kültürü Nedir?",
+      "body_sha256": "2abdbaca2a8920981fa0c58501c2596f426d4518354d6522279ac348c1560882",
+      "body_chars": 5137
+    },
+    "blog/MobbingNedir.html": {
+      "card": "Mobbing Nedir?",
+      "data_title": "Mobbing Nedir?",
+      "title": "Mobbing Nedir? | Blog",
+      "h1": "Mobbing Nedir?",
+      "body_sha256": "11f94e84eb70b047cccaf08b9340062fa02ecd70756562713cfadca08e2221c5",
+      "body_chars": 9123
+    },
+    "blog/MuhendisligeTanimsalBirGiris.html": {
+      "card": "Mühendisliğe Tanımsal Bir Giriş",
+      "data_title": "Mühendisliğe Tanımsal Bir Giriş",
+      "title": "Mühendisliğe Tanımsal Bir Giriş | Blog",
+      "h1": "Mühendisliğe Tanımsal Bir Giriş",
+      "body_sha256": "a2285953841dbab5ffc2bc90f1e00f8c5eac45517d853f8aa12679396fa71054",
+      "body_chars": 2590
+    },
+    "blog/MultiRobotCollaborationInAGridBasedEnvironmentUsingReinforcementLearning.html": {
+      "card": "Multi Robot Collaboration in a Grid-Based Environment Using Reinforcement Learning",
+      "data_title": "Multi Robot Collaboration in a Grid-Based Environment Using Reinforcement Learning",
+      "title": "Multi Robot Collaboration in a Grid-Based Environment Using Reinforcement Learning | Blog",
+      "h1": "Multi Robot Collaboration in a Grid-Based Environment Using Reinforcement Learning",
+      "pdf": "assets/pdfs/Multi Robot Collaboration in a Grid-Based Environment Using Reinforcement Learning.pdf",
+      "pdf_sha256": "7c4ae1d49691ddabe341eb80a534418643e750364399d71dd3ba71125b06788e"
+    },
+    "blog/NedenKufreHayir.html": {
+      "card": "Neden küfre hayır?",
+      "data_title": "Neden küfre hayır?",
+      "title": "Neden Küfre Hayır? | Blog",
+      "h1": "Neden Küfre Hayır?",
+      "body_sha256": "2dba0906782f347119b939b32b68c2bf9d3114d15f0e9b6d675f5a8de8844e89",
+      "body_chars": 4608
+    },
+    "blog/SenOzgursunBaskasininCizdigiCerceveninIcineSigmazsin.html": {
+      "card": "Sen Özgürsün, Başkasının Çizdiği Çerçevenin İçine Sığmazsın",
+      "data_title": "Sen Özgürsün, Başkasının Çizdiği Çerçevenin İçine Sığmazsın",
+      "title": "Sen Özgürsün, Başkasının Çizdiği Çerçevenin İçine Sığmazsın | Blog",
+      "h1": "Sen Özgürsün, Başkasının Çizdiği Çerçevenin İçine Sığmazsın",
+      "body_sha256": "aec8f29cdc4098fef392c1bc2ea8400705d8244669131116cfb0b5b11559ed0c",
+      "body_chars": 1753
+    },
+    "blog/TanimlarinOtesi.html": {
+      "card": "Tanımların Ötesi",
+      "data_title": "Tanımların Ötesi",
+      "title": "Tanımların Ötesi | Blog",
+      "h1": "Tanımların Ötesi",
+      "body_sha256": "126d0467b90f74b08c41381e9c5a5998054c253ec51372989c485353583a315a",
+      "body_chars": 2788
+    }
+  }
+}
