@@ -1,4 +1,11 @@
 {
+  "skip_to_content": "Zum Inhalt springen",
+  "site_nav_label": "Seitennavigation",
+  "quick_settings_label": "Schnelleinstellungen",
+  "breadcrumb_label": "Brotkrumennavigation",
+  "footer_nav_label": "Navigation im Fußbereich",
+  "toc_label": "Inhaltsverzeichnis",
+  "announcements_label": "Ankündigungen",
   "subtitle": "Informatikingenieurin",
   "nav_projects": "Portfolio",
   "nav_blog": "Blog",
