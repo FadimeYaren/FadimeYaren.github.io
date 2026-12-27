@@ -1,4 +1,11 @@
 {
+  "skip_to_content": "İçeriğe atla",
+  "site_nav_label": "Site menüsü",
+  "quick_settings_label": "Hızlı ayarlar",
+  "breadcrumb_label": "Sayfa yolu",
+  "footer_nav_label": "Alt menü",
+  "toc_label": "İçindekiler",
+  "announcements_label": "Duyurular",
   "subtitle": "Bilgisayar Mühendisi",
   "nav_projects": "Portfolyo",
   "nav_blog": "Blog",

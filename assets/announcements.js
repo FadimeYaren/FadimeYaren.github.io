@@ -1,8 +1,12 @@
 (function () {
-  async function renderAnnouncements(lang) {
+  let latestRequest = 0;
+
+  async function renderAnnouncements(language) {
+    const lang = ['tr', 'en', 'de'].includes(language) ? language : 'tr';
     const container = document.querySelector('#announcements');
     if (!container) return;
 
+    const request = ++latestRequest;
     const LIMIT = parseInt(container.getAttribute('data-limit') || '3', 10);
 
     const CANDIDATES = [
@@ -23,6 +27,7 @@
     }
 
     const data = await loadFirstOk(CANDIDATES);
+    if (request !== latestRequest) return;
     const items = (data.items || []).slice().sort((a,b)=> (b.pin?1:0) - (a.pin?1:0) );
 
     if (!items.length){
@@ -44,14 +49,9 @@
     `;
   }
 
-  // --- Sayfa yüklendiğinde ilk kez çalıştır ---
-  const state = JSON.parse(localStorage.getItem('fy_portfolio_state') || '{}');
-  const initialLang = (state.lang || 'tr').toLowerCase();
-  renderAnnouncements(initialLang);
-
-  // --- Dil değişimini dinle ---
-  document.addEventListener('i18n:lang-changed', (e) => {
-    const newLang = e.detail?.lang || 'tr';
-    renderAnnouncements(newLang);
+  // script.js normalizes the stored preference before this deferred script.
+  document.addEventListener('i18n:lang-changed', event => {
+    renderAnnouncements(event.detail?.lang);
   });
+  renderAnnouncements(document.documentElement.lang);
 })();
