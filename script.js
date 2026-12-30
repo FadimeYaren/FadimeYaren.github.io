@@ -145,6 +145,10 @@
       if (minutes && dict.card_minutes) minutes.textContent = dict.card_minutes.replace('{n}', card.dataset.read);
     });
 
+    document.querySelectorAll('time[data-written]').forEach(el => {
+      el.textContent = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' })
+        .format(new Date(el.dateTime));
+    });
     const metaTime = document.querySelector('[data-reading-time]');
     if (metaTime && dict.reading_time) {
       const text = document.querySelector('.content')?.innerText || '';
@@ -274,16 +278,18 @@
 
     function applyFilters(){
       const activeCat = document.querySelector('.chip.active')?.dataset.chip || 'all';
-      const q = (search?.value || '').toLowerCase();
+      const q = (search?.value || '').trim().toLocaleLowerCase('tr');
 
       // Önce sıralamayı uygula, sonra görünürlük filtreleri
       sortCards();
 
       cards.forEach(card => {
         const cat  = card.dataset.cat;
-        const text = (card.textContent || '').toLowerCase();
+        const text = (card.textContent || '').toLocaleLowerCase('tr');
         const matchCat = (activeCat==='all' || activeCat===cat);
-        const matchQ   = (!q || text.includes(q));
+        const matchQ = q.startsWith('#')
+          ? [...card.querySelectorAll('.tag')].some(tag => tag.textContent.trim().toLocaleLowerCase('tr') === q.slice(1))
+          : text.includes(q);
         card.style.display = (matchCat && matchQ) ? '' : 'none';
       });
     }
@@ -432,14 +438,21 @@
   const idx = ordered.findIndex(p => p.url === me.url);
   const nextPost = ordered[(idx + 1 + ordered.length) % ordered.length];
 
+  // Recommendations are plain text, even when the author included markup examples.
+  function plain(value) {
+    const span = document.createElement('span');
+    span.textContent = value;
+    return span.innerHTML;
+  }
+
   // 5) Render — Önerilenler
   if ($rec && recommended.length) {
     $rec.innerHTML = `
       <h3 style="margin:8px 0 6px;">Önerilenler</h3>
       ${recommended.map(p => `
         <a class="card" href="${p.url}">
-          <div class="title" style="font-weight:600;margin:8px 0 4px;">${p.title}</div>
-          <div class="excerpt" style="font-size:.9rem;opacity:.8;">${p.excerpt ?? ''}</div>
+          <div class="title" style="font-weight:600;margin:8px 0 4px;">${plain(p.title)}</div>
+          <div class="excerpt" style="font-size:.9rem;opacity:.8;">${plain(p.excerpt)}</div>
           <div class="meta" style="font-size:.85rem;opacity:.7;margin-top:6px;">
             ${p.date ? ` • ${new Date(p.date).toLocaleDateString(locale)}` : ''}
           </div>
@@ -454,7 +467,7 @@
     $next.innerHTML = `
       <h3 style="margin:8px 0 6px;">Sonrakine geç</h3>
       <div class="card">
-        <div class="title">${nextPost.title}</div>
+        <div class="title">${plain(nextPost.title)}</div>
         <a class="btn" href="${nextPost.url}" aria-label="Sonraki yazıya geç">
           Devam et →
         </a>
