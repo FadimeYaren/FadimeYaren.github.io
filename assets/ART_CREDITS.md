@@ -73,3 +73,7 @@ Bu site için OpenAI görsel üretim aracıyla oluşturulan iki özgün suluboya
 ## WEB-032
 
 - `assets/img/blog/baskasinin-sorumlulugu-her-durumda-bizim-ayricaligimiz-degildir.webp` · ChatGPT ile üretilen kapak görseli · 1200×675 · 114294 bayt · SHA-256 `74d7ea3fff98347ed1f5292371ac50ebb00bafcf679045bb34df21368024dff0`
+
+## WEB-033
+
+- `assets/img/blog/korunmamak-zarar-vermeyi-mesru-kilmaz.webp` · ChatGPT ile üretilen kapak görseli · 1200×675 · 116480 bayt · SHA-256 `34ec6d8d7e286d012b1df8f768b9a471da852f843f609c8c561a7beb7ada0cf9`

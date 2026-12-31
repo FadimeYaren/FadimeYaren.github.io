@@ -34,5 +34,17 @@
     "card_sha256": "532bcc9f272578679e540e34a3a4f93a9e1e91856f0e40354f1e46a7e61bc816",
     "page_sha256": "a2487a7fc53378757505632fb698b3c4c02434927e4a5b2e7051f42c92ab8a68",
     "image_sha256": "74d7ea3fff98347ed1f5292371ac50ebb00bafcf679045bb34df21368024dff0"
+  },
+  "korunmamak-zarar-vermeyi-mesru-kilmaz": {
+    "title": "Korunmamak, Zarar Vermeyi Meşru Kılmaz",
+    "description": "Kadınlara kendilerini korumaları için bir sorumluluk bildirilmiş olması, bu sorumluluğu yerine getirmediklerinde onlara zarar verilmesini meşru kılmaz. Korunma hakkı, mağdurun davranışlarına bağlı değildir. Kur'an ayetleri ve mağduru suçlama kavramı üzerinden ahlaki sorumluluk üzerine bir düşünce yazısı.",
+    "category": "dusunce",
+    "date": "2026-12-31",
+    "minutes": 2,
+    "words": 402,
+    "alt": "Bir kadını suçlayan gölgelerin karşısında, farklı giyim biçimlerine sahip kadınların özgürce yürüdüğü ve zarar veren kişinin ışıklı bir sınırla durdurulduğu, altın ışıklar ve çiçeklerle bezeli sanatsal illüstrasyon.",
+    "card_sha256": "ce08c15ea5759df51447151e848a41f3de02cfb57a1781df8ae06a6048419933",
+    "page_sha256": "9e0677ce7fff184657bc903029084f4f4711aad4ce03d2f4cd9f44b8d48fd16a",
+    "image_sha256": "34ec6d8d7e286d012b1df8f768b9a471da852f843f609c8c561a7beb7ada0cf9"
   }
 }
