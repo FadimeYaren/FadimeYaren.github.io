@@ -72,17 +72,30 @@ def inventory(page, html, selector):
     }""", [html, selector])
 
 
+def added_posts():
+    return json.loads(local(ROOT, 'tests/content_integrity/additions.json').read_text())
+
+
 def preflight(page):
     pages = {}
     for name, selector, count in [('blog.html', '#blog-grid article.card[data-card]', 14),
                                   ('projects.html', '.fyd-portfolio-grid article.card', 9)]:
         expected = inventory(page, baseline(name), selector)
         cards = expected[0]
-        require(len(cards) == count and inventory(page, local(ROOT, name).read_text(), selector)
-                == expected, name + ' cards, links, metadata or hooks')
+        require(len(cards) == count, name + ' pinned count')
+        current = inventory(page, local(ROOT, name).read_text(), selector)
+        if name == 'blog.html':
+            for slug, record in added_posts().items():
+                cards.append([[f'posts.{slug}.title', record['title']],
+                              [f'posts.{slug}.desc', record['description']],
+                              [f'blog/{slug}.html'], [record['category'], record['date'],
+                              str(record['minutes']), record['title']]])
+            cards.sort()
+            current[0].sort()
+        require(current == expected, name + ' cards, links, metadata or hooks')
         pages[name] = [c[0][0].split('.')[1] if count == 14 else c[0][0].removesuffix('_title')
                        for c in cards]
-        require(len(set(pages[name])) == count, name + ' duplicate key')
+        require(len(set(pages[name])) == len(cards), name + ' duplicate key')
     require(sum(len(c[2]) for c in cards) == 14, 'project links')
     for lang in LANGS:
         name = f'data/i18n/index.{lang}.json'
@@ -93,10 +106,10 @@ def preflight(page):
                 require(current[key] == old[key], name + ' ' + key)
     for slug in pages['blog.html']:
         name = f'blog/{slug}.html'
-        require(inventory(page, baseline(name), ':not(*)') ==
+        require(inventory(page, baseline('blog/BilimInsani.html' if slug in added_posts() else name), ':not(*)') ==
                 inventory(page, local(ROOT, name).read_text(), ':not(*)'), name + ' hooks')
         pages[name] = [slug]
-    print('Inventory OK: 14 articles, 9 projects, 14 project links, TR/EN/DE')
+    print(f"Inventory OK: {len(pages['blog.html'])} articles, 9 projects, 14 project links, TR/EN/DE")
     return pages
 
 
@@ -147,7 +160,12 @@ def images(page, name, keys, lang):
             img = card.locator(f'img{slot}, {slot} img')
         seen.add(key)
         src = f'assets/img/{folder}/{key}.webp'
-        label = dictionary[prefix][key]
+        # New originals retain the author's alt until translations are approved.
+        extra = ROOT / 'tests/content_integrity/additions.json'
+        if not project and extra.is_file() and key in added_posts():
+            label = added_posts()[key]['alt']
+        else:
+            label = dictionary[prefix][key]
         require(key in keys and label.strip() and img.count() == 1, src)
         paths = {src, '/' + src, ('../' if article else './') + src}
         require(any(k == prefix + '.' + key and url in paths and alt for k, url, alt in raw),
@@ -178,12 +196,12 @@ def strict(page, pages):
             blobs.add(asset(page, ROOT, name, folder == 'projects'))
         require({p.relative_to(ROOT).as_posix() for p in (ROOT / 'assets/img' / folder).rglob('*.webp')}
                 == names, folder + ' unexpected WebP')
-    require(len(blobs) == 23, 'duplicate WebP')
+    require(len(blobs) == len(pages['blog.html']) + len(pages['projects.html']), 'duplicate WebP')
     for lang in LANGS:
         for name, keys in pages.items():
             visit(page, name, lang, 'dark')
             images(page, name, keys, lang)
-    print('Strict OK: 23 WebP, 37 references per language')
+    print(f'Strict OK: {len(blobs)} WebP, {sum(map(len, pages.values()))} references per language')
 
 
 def visit(page, name, lang, theme):
@@ -210,11 +228,13 @@ def regression(page, pages):
             visit(page, 'blog.html', lang, theme)
             search = page.locator('#search')
             search.fill('Mobbing')
+            require(page.locator('[data-card]:visible a[href="blog/MobbingNedir.html"]').count() == 1, 'search')
             require(page.locator('[data-card]:visible').count() == 1, 'search')
             search.fill('')
             search.press('Tab')
             require(page.evaluate("document.activeElement.id==='sortBy'"), 'sort focus')
             for cat, count in [('muh', 1), ('dusunce', 11), ('akademik', 2), ('all', 14)]:
+                count += sum(cat == 'all' or post['category'] == cat for post in added_posts().values())
                 page.locator(f'[data-chip="{cat}"]').press('Space')
                 require(page.locator('[data-card]:visible').count() == count and
                         page.locator('[data-chip][aria-pressed=true]').count() == 1, cat)

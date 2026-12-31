@@ -62,3 +62,10 @@ Hedef bütçe: `1200×750` (`16:10`) `WebP`, `<= 150.000` bayt.
 - **`proj_kitchen.webp`**: Kullanıcı onayıyla mevcut `MultiRobotCollaborationInAGridBasedEnvironmentUsingReinforcementLearning` blog ana illüstrasyonundan (`Antigravity image-generator / Nano Banana`, `1344×756` korunan master) bozulmasız `16:10` merkez kırpma ve `1200×750` Lanczos ölçekleme ile yerel olarak türetilmiştir (`145.920` bayt, `q=77`, `method=6`). Orijinal blog görseli (`119.774` bayt) değiştirilmeden korunmuştur. Kavramsal illüstrasyondur; gerçek bir simülasyon ekran görüntüsü değildir.
 - **`proj_articles.webp`**: Özgün editoryal vektör tarzı grafik kompozisyondur; gerçek makale metni veya akademik sonuç taklidi içermez.
 - **`proj_serenity.webp`**: Kullanıcı ekran görüntüleri 13 ve 14; Kur'an ayeti görüntüsü değiştirilmeden, yeşil zikirmatik sayacıyla birlikte sunulmuştur.
+
+## WEB-031 · İki yeni düşünce yazısı
+
+Bu site için OpenAI görsel üretim aracıyla oluşturulan iki özgün suluboya illüstrasyon. ImageMagick ile merkez kırpma ve WebP optimizasyonu uygulandı. Üçüncü taraf görsel kullanılmadı.
+
+- `assets/img/blog/sunnet-sunnet-olarak-kalmali.webp` · 1200×675 · 113260 bayt · Mor kâğıt turnaların ters yönünde, gün ışığına doğru uçan beyaz bir turna. SHA-256 `0be1e73b90d4b277915017bab0924ba0767bf0caca4a31ff7e6971c1f0ddc798`
+- `assets/img/blog/daha-fazlasi-daha-mi-dogrudur.webp` · 1200×675 · 112122 bayt · Durgun gölün üzerinde, kristal bir dayanağın üstünde dengelenen cam çubukta altın bir damla. SHA-256 `9814004e664bf5e3c71d03ae68cfe91058836c4bd1eb1c8e9638fc20f659e018`

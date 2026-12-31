@@ -3,6 +3,7 @@ import argparse
 import hashlib
 from html.parser import HTMLParser
 import json
+import re
 from pathlib import Path
 import sys
 from urllib.parse import unquote
@@ -187,14 +188,43 @@ def article(root, path, card):
     return record
 
 
-def snapshot(root):
+def additions(root):
+    path = root / "tests/content_integrity/additions.json"
+    # The historical WEB-030 test fixture has no extension manifest.
+    if root != ROOT and not path.exists():
+        return {}
+    extra = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+    listing = (root / "blog.html").read_text(encoding="utf-8")
+    sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
+    cards = re.findall(r"<article\b[^>]*>.*?</article>", listing, re.S)
+    for slug, meta in extra.items():
+        if not re.fullmatch("[A-Za-z][A-Za-z0-9-]*", slug):
+            raise ValueError("invalid slug")
+        page = f"blog/{slug}.html"
+        img = f"assets/img/blog/{slug}.webp"
+        card = one((c for c in cards if f'href="{page}"' in c), page)
+        for field, data in [("page", (root / page).read_bytes()), ("card", card.encode()),
+                            ("image", (root / img).read_bytes())]:
+            if hashlib.sha256(data).hexdigest() != meta[field + "_sha256"]:
+                raise ValueError(f"{slug}: changed {field}")
+        if sitemap.count(f"<loc>https://fadimeyaren.github.io/{page}</loc>") != 1:
+            raise ValueError(f"{slug}: sitemap")
+    return extra
+
+
+def snapshot(root, extra=None):
+    extra = extra or {}
     index = cards(root)
     paths = sorted(p.relative_to(root).as_posix() for p in (root / "blog").glob("*.html"))
-    if len(paths) != 14 or set(index) != set(paths):
+    if len(paths) != 14 + len(extra) or set(index) != set(paths):
         raise ValueError(f"article/card inventory: {len(paths)} pages, {len(index)} cards, "
                          f"unmatched: {sorted(set(index) ^ set(paths))}")
     records = {}
     for path in paths:
+        if Path(path).stem in extra:
+            if article(root, path, index[path])["h1"] != extra[Path(path).stem]["title"]:
+                raise ValueError(f"{path}: title mismatch")
+            continue
         try:
             records[path] = article(root, path, index[path])
         except ValueError as error:
@@ -219,7 +249,8 @@ def main():
     try:
         expected = json.loads(args.baseline.read_text(encoding="utf-8"),
                               object_pairs_hook=unique_fields)
-        actual = snapshot(args.root)
+        extra = additions(args.root)
+        actual = snapshot(args.root, extra)
         if expected != actual:
             if isinstance(expected, dict) and isinstance(expected.get("articles"), dict):
                 for path, record in actual["articles"].items():
@@ -229,10 +260,11 @@ def main():
                                   or previous.get(k) != record[k]]
                         print(path, "changed:", ", ".join(fields), file=sys.stderr)
             raise ValueError("baseline mismatch")
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, KeyError, TypeError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
-    print("OK: 14 articles, 14 cards, 12 HTML bodies, 2 PDFs")
+    n = 14 + len(extra)
+    print(f"OK: {n} articles, {n} cards, {n-2} HTML bodies, 2 PDFs")
     return 0
 
 

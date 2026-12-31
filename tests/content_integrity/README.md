@@ -70,3 +70,12 @@ CI entegrasyonu WEB-010 kapsamındadır.
   sözleşmesi veya envanter değişirse seçimleri ve test girdilerini yeniden
   inceleyin. Manifest ve kaynakların birlikte değiştirilmesine karşı bağımsız
   güvence için Git farklarını insan incelemesinden geçirin.
+
+## WEB-031 ve sonraki yazılar
+
+Özgün 14 kayıt değişmeden karşılaştırılır. Yeni yazılar ayrı additions.json
+dosyasında kayıtlıdır. Kartın, sayfanın ve WebP dosyasının SHA-256 değerleri
+ile sitemap hedefi de denetlenir. Bu yazılarda biçim değişikliği bile inceleme
+gerektirir. Tarihsel WEB-030 test kopyalarında ek kayıt bulunmaz. Üretim
+denetiminde ek dosya zorunludur. Yeni yazı işlemleri için tools/blog/README.md
+kılavuzunu kullanın.

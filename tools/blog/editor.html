@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src blob: data:; form-action 'none'; base-uri 'none'">
+<title>Yazı masası · Blog</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2fc;color:#282039;font:16px/1.55 system-ui}
+main,header{width:min(1340px,94%);margin:auto}
+header,.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{padding:22px 0}h1,h2,h3{font-family:Georgia,serif;line-height:1.2;margin:0}
+h1{font-size:2rem}h2{margin:8px 0 18px}small,summary{color:#644487}
+section,form{background:white;border:1px solid #dfd6ed;border-radius:20px;padding:clamp(14px,2vw,28px);min-width:0}
+main{display:grid;gap:18px;padding-bottom:4rem}
+@media(min-width:980px){main{grid-template-columns:43% 1fr}section{position:sticky;top:14px;max-height:95vh;overflow:auto;align-self:start}}
+label{display:block;font-weight:600;margin:0 0 12px;font-size:.9rem;min-width:0}
+.row label{flex:1 1 125px}
+button,input,textarea,select{font:inherit;min-height:44px;border:1px solid #c9b9e2;background:white;color:inherit;border-radius:10px;padding:8px 12px}
+input,textarea,select{width:100%;display:block;margin-top:4px;font-weight:400;font-size:16px}
+textarea{resize:vertical}button,summary{cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#ede6ff}
+button.primary{background:#572b9f;color:white;font-weight:bold}
+:focus-visible{outline:3px solid #ab64cd;outline-offset:2px}
+#paper{margin:20px auto;padding:clamp(14px,3vw,42px);color:#201134;background:linear-gradient(145deg,#f0e7ff,#fcfbff);border-radius:16px;overflow-wrap:anywhere;line-height:1.8}
+#paper.dark{color:#f5f0ff;background:linear-gradient(145deg,#291850,#160e2e)}
+#paper.phone,#paper.card{max-width:375px;padding:16px}
+#paper h2{font-size:clamp(1.5rem,3vw,2.5rem)}
+#paper.card h2{font-size:1.55rem}
+#paper img{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;margin:18px 0}
+#paper.card img{margin-top:0}
+#paper blockquote{border-inline-start:3px solid #9977e4;padding-inline:1em;margin-inline:0}
+#paper p,#paper blockquote{white-space:pre-line}
+#status{color:#672079;font-weight:600;overflow-wrap:anywhere}
+#drop{padding:14px;border:2px dashed #b9a2d9;border-radius:12px}
+summary{padding:8px 0}output{display:block;margin:8px 0}
+</style>
+<header><div><small>FADİME YAREN DURMUŞ · BLOG</small><h1>Yazı masası</h1></div>
+<div class="row"><button id="open">Taslak aç</button><input type="file" id="load" accept=".json" style="display:none">
+<button id="save">Taslak indir</button><button class="primary" form="post">Yayıma hazırla ↓</button></div></header>
+<main>
+<form id="post" autocomplete="off">
+<h2>Yeni yazı</h2>
+<label>Başlık<input name="title" required maxlength="180" placeholder="Yazının başlığı"></label>
+<label>Kalıcı adres · blog/…html<input name="slug" required maxlength="90" pattern="[a-zA-Z][a-zA-Z0-9\-]*"></label>
+<div class="row"><label>Yazılma tarihi<input name="date" type="date" required></label>
+<label>Kategori<select name="category"><option value="dusunce">Düşünce</option><option value="muh">Mühendislik</option><option value="akademik">Akademik</option></select></label>
+<label>Metnin dili<select name="lang"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option></select></label></div>
+<label>Etiketler · virgülle ayırın<input name="tags" required maxlength="160" placeholder="Din, Düşünce"></label>
+<label>Kart ve paylaşım açıklaması · isteğe bağlı<textarea name="description" maxlength="500" rows="2" placeholder="Boş kalırsa başlık kullanılır."></textarea></label>
+<details><summary>Metin biçimlendirme</summary>Paragrafları boş satırla ayırın. Ayrı bloklarda ## Başlık, ### Alt başlık, &gt; Alıntı, - Liste veya 1. Liste kullanın. **Kalın** ve *italik* aynı satırda çalışır. HTML ve bağlantılar düz metindir.</details>
+<label>Yazı<textarea name="body" rows="13" maxlength="150000" required placeholder="Buraya yazın…"></textarea></label>
+<label id="drop">Kapağı buraya bırakın veya seçin<input type="file" id="image" accept="image/jpeg,image/png,image/webp">
+<small>PNG, JPEG veya WebP · en fazla 10 MB / 24 MP</small></label>
+<div class="row"><label>Yakınlık<input id="zoom" type="range" min="1" max="3" step=".05" value="1"></label>
+<label>Yatay<input id="x" type="range"></label><label>Dikey<input id="y" type="range"></label></div>
+<label>Kapak görselinin açıklaması<input name="alt" required maxlength="320"></label>
+</form>
+<section aria-label="Önizleme">
+<div class="row"><h2>Önizleme</h2><div><button id="card" aria-pressed="false">Kart</button> <button id="phone" aria-pressed="false">Mobil</button> <button id="dark" aria-pressed="false">Koyu</button></div></div>
+<output id="count"></output><div role="status" id="status">Dosyalar yalnızca cihazınızda işlenir. Sayfayı kapatmadan önce taslağı indirin.</div>
+<article id="paper"></article>
+<small>“Yayıma hazırla” yerel bir JSON dosyası indirir. Dosyayı depo dışında saklayın. Sonraki adım için bu klasördeki README.md dosyasına bakın. GitHub’a veri gönderilmez.</small>
+</section></main>
+<script src="editor.js"></script>
+</html>

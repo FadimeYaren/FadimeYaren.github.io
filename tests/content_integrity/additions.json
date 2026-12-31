@@ -1,0 +1,26 @@
+{
+  "sunnet-sunnet-olarak-kalmali": {
+    "title": "Sünnet Sünnet Olarak Kalmalı",
+    "description": "Dini hükümleri anlamaya çalışırken yalnızca hangi davranışların yapılması gerektiğine değil, bu davranışların hangi ölçüde bağlayıcı olduğuna da dikkat etmemiz gerektiğini düşünüyorum.",
+    "category": "dusunce",
+    "date": "2026-12-30",
+    "minutes": 2,
+    "words": 318,
+    "alt": "Mor kâğıt turnaların ters yönünde, gün ışığına doğru uçan beyaz bir turna.",
+    "card_sha256": "f66f166a4bc1afa0dc775ec95c0e842ea04235fa27efac101333bf8bd352d7a4",
+    "page_sha256": "f05ad960491a136d20c23c8337cb972433c038f5d691e6f041e4de29bc0b306e",
+    "image_sha256": "0be1e73b90d4b277915017bab0924ba0767bf0caca4a31ff7e6971c1f0ddc798"
+  },
+  "daha-fazlasi-daha-mi-dogrudur": {
+    "title": "Daha Fazlası Daha mı Doğrudur?",
+    "description": "Dini yaşantıda karşılaştığımız problemlerden birinin, daha iyi bir Müslüman olmanın her şeyi mümkün olan en ileri derecede yaşamak şeklinde algılanması olduğunu düşünüyorum.",
+    "category": "dusunce",
+    "date": "2026-12-30",
+    "minutes": 2,
+    "words": 385,
+    "alt": "Durgun gölün üzerinde, kristal bir dayanağın üstünde dengelenen cam çubukta altın bir damla.",
+    "card_sha256": "2fcdf91b64612de8e19ab9f29ba3c8f3926ad6a1d531073939e5bef870546817",
+    "page_sha256": "f202e5289de1979cbcb8a62bafce217547c9d63a2db79ea88294de60c4db0ea7",
+    "image_sha256": "9814004e664bf5e3c71d03ae68cfe91058836c4bd1eb1c8e9638fc20f659e018"
+  }
+}
