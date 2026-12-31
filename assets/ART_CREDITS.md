@@ -69,3 +69,7 @@ Bu site için OpenAI görsel üretim aracıyla oluşturulan iki özgün suluboya
 
 - `assets/img/blog/sunnet-sunnet-olarak-kalmali.webp` · 1200×675 · 113260 bayt · Mor kâğıt turnaların ters yönünde, gün ışığına doğru uçan beyaz bir turna. SHA-256 `0be1e73b90d4b277915017bab0924ba0767bf0caca4a31ff7e6971c1f0ddc798`
 - `assets/img/blog/daha-fazlasi-daha-mi-dogrudur.webp` · 1200×675 · 112122 bayt · Durgun gölün üzerinde, kristal bir dayanağın üstünde dengelenen cam çubukta altın bir damla. SHA-256 `9814004e664bf5e3c71d03ae68cfe91058836c4bd1eb1c8e9638fc20f659e018`
+
+## WEB-032
+
+- `assets/img/blog/baskasinin-sorumlulugu-her-durumda-bizim-ayricaligimiz-degildir.webp` · ChatGPT ile üretilen kapak görseli · 1200×675 · 114294 bayt · SHA-256 `74d7ea3fff98347ed1f5292371ac50ebb00bafcf679045bb34df21368024dff0`
