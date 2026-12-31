@@ -24,7 +24,7 @@ Görsel ilham kaynakları (doğrudan telifli görsel kopyalanmadan, özgün stil
 
 ### 1.2 Ürün ve Mimari Sınırlar
 
-1. **Üç ana bölüm korunur**: `Games` (`games/`), `Blog` (`blog.html` ve `blog/*.html`) ve `Portfolio` (`projects.html`). `index.html` mevcut `games/` yönlendirmesini ve SEO doğrulamasını korur.
+1. **Üç ana bölüm korunur**: `Games` (`games/`), `Blog` (`blog.html` ve `blog/*.html`) ve `Portfolio` (`projects.html`). `index.html` `blog.html` yönlendirmesini ve SEO doğrulamasını korur.
 2. **CV veya kişisel zaman çizelgesi sayfası eklenmez**: Site genelinde özgeçmiş/kariyer zaman çizelgesi sayfası oluşturulmaz. (*Not*: `Butterfly Effect` oyunu içindeki hikâye karar haritası `data-view="timeline"` mevcut oyun mekaniğinin parçasıdır ve aynen korunur.)
 3. **Sadelik ve performans (KISS / YAGNI)**: Atmosferik etki ağır WebGL, canvas parçacık döngüleri veya çok katmanlı sürekli `backdrop-filter` animasyonlarıyla değil; hafif CSS gradyanları, statik SVG motifleri ve optimize edilmiş `WebP` görsellerle üretilir.
 4. **İçerik bütünlüğü**: Tüm 14 mevcut blog makalesinin özgün başlıkları ve metinleri, 2 akademik PDF dosyası, 9 portfolyo projesi ve `Butterfly Effect` oyun verileri/URL'leri hiçbir şekilde bozulmaz veya uydurma başarılarla genişletilmez.
@@ -237,7 +237,7 @@ body.light,
 
 ### 3.7 Alt Bilgi (`.footer`)
 
-- Tüm sayfalarda (`games/`, `blog.html`, `blog/*.html`, `projects.html`) tek tip yapı: ince prizmatik üst çizgi (`1px`), ortalanmış telif + iletişim bilgisi (`data-i18n="footer"`), yeterli alt boşluk (`padding: var(--space-8) var(--space-4)`).
+- Tüm sayfalarda (`games/`, `blog.html`, `blog/*.html`, `projects.html`) tek tip yapı: ince prizmatik üst çizgi (`1px`), ortalanmış telif + iletişim bilgisi (`data-i18n="footer_contact"`), yeterli alt boşluk (`padding: var(--space-8) var(--space-4)`).
 - E-posta/iletişim bağlantısı varsa bağımsız kontrol olarak rahat dokunma alanına (`min-height: 44px` hedefi) ve `--accent` rengine sahiptir; metin içi bağlantı olarak kullanıldığında okunabilir satır yüksekliği ve belirgin alt çizgiyle sunulur.
 
 ### 3.8 Hareket ve Azaltılmış Hareket (`prefers-reduced-motion`)
@@ -263,7 +263,7 @@ body.light,
 
 ### 4.1 Kök Giriş (`index.html`)
 
-- Mevcut `<meta http-equiv="refresh" content="0; url=./games/">`, canonical URL (`https://fadimeyaren.github.io/games/`) ve `google-site-verification` etiketi aynen korunur.
+- Kök adres anında `./blog.html` sayfasına yönlenir. Tek blog listesi ve canonical adres `https://fadimeyaren.github.io/blog.html` olarak korunur. Site adı ve logosu Blog’a bağlanır. `google-site-verification` etiketi korunur.
 - Yönlendirmenin çalışmadığı tarayıcılarda görünen yedek içerik ortak tasarım tokenları ve erişilebilir navigasyon ile temiz görünür.
 
 ### 4.2 Oyunlar Merkezi (`games/index.html`) ve *Butterfly Effect* (`games/butterfly-effect/`)

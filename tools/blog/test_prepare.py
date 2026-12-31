@@ -11,6 +11,25 @@ from playwright.sync_api import sync_playwright
 
 
 class EditorTests(unittest.TestCase):
+    def check_home_navigation(self, root):
+        # Serve only the temporary listing and article, including the real root redirect.
+        origin = 'https://site.invalid/'
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+            page = browser.new_page(java_script_enabled=False)
+            page.set_default_timeout(8000)
+            page.route('**/*', lambda route: route.abort())
+            page.route(origin, lambda route: route.fulfill(path=blog.ROOT / 'index.html'))
+            for path in ('blog.html', 'blog/ozgun-icerik.html'):
+                page.route(origin + path, lambda route: route.fulfill(path=root / route.request.url[len(origin):]))
+            page.goto(origin)
+            page.wait_for_url(origin + 'blog.html')
+            page.click('#blog-grid a[href="blog/ozgun-icerik.html"]')
+            page.wait_for_url(origin + 'blog/ozgun-icerik.html')
+            page.click('header a.brand')
+            page.wait_for_url(origin + 'blog.html')
+            browser.close()
+
     def test_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
@@ -67,6 +86,7 @@ class EditorTests(unittest.TestCase):
             blog.prepare(root, draft)
             self.assertEqual(original, (root / 'blog.html').read_bytes())
             blog.prepare(root, draft, apply=True)
+            self.check_home_navigation(root)
             generated = (root / 'blog/ozgun-icerik.html').read_text()
             for part in ['<strong>Kalın</strong>', '<em>italik</em>', '<ol>', '<ul>',
                          '<blockquote>', '<h2>', '&lt;em&gt;Metin&lt;/em&gt;']:

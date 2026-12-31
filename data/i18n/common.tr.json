@@ -43,7 +43,7 @@
   "toggle_theme_label": "Açık tema",
   "btn_github": "GitHub'da Gör",
   "btn_site": "Siteye Git",
-  "footer": "© 2026 • Fadime Yaren Durmuş − İletişim: fyarendurmus@gmail.com ✨",
+  "footer_contact": "İletişim: fyarendurmus@gmail.com ✨",
   "link_or_pdf": {
     "prefix": "PDF açılmazsa",
     "open_label": "yeni sekmede aç",
