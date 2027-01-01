@@ -46,5 +46,17 @@
     "card_sha256": "ce08c15ea5759df51447151e848a41f3de02cfb57a1781df8ae06a6048419933",
     "page_sha256": "2cb5c47f7d160d38fe837f0da93b37f066ebc1447ad9e56ac1a01b1283273a7b",
     "image_sha256": "34ec6d8d7e286d012b1df8f768b9a471da852f843f609c8c561a7beb7ada0cf9"
+  },
+  "hz-meryem-ve-insan-zihninin-sinirlari": {
+    "title": "Bilmediğimiz Bir Gerçekliği Yargılamak: Hz. Meryem ve İnsan Zihninin Sınırları",
+    "description": "Bir olayın sonucunu görmek, o sonuca hangi sebeplerin yol açtığını bildiğimiz anlamına gelir mi?",
+    "category": "dusunce",
+    "date": "2027-01-01",
+    "minutes": 8,
+    "words": 1533,
+    "alt": "Mor bir duvarın ardından yalnızca yaprakları görünen hurma ağacının meyveleri ve gövdesi suda yansıyor.",
+    "card_sha256": "166362ffe2bbf87df40da6463b7e6f4547c703bbba6ff2c9bc40310f6a96f3c8",
+    "page_sha256": "35cd8fc0e843faeac00a1874ec4fe44cc07bc61691399817ebdead23f43fa2ed",
+    "image_sha256": "0714a9e33892e9c1c54395bfcf7c1d0caf6be5e1049697f9859da656c44f8bf3"
   }
 }
