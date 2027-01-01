@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 398" role="img" aria-label="Sınavı geçememek gözlemdir. Yeterince çalışmamış olmak varsayımdır. Başarısızlığı buna bağlamak nedensel çıkarım, öğrenciye tembel demek yargıdır. Son üçü için yalnızca sınav sonucu yeterli değildir.">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#201838"/><stop offset="1" stop-color="#473367"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="398" rx="18" fill="url(#sky)"/>
+  <g font-family="sans-serif" font-size="16" fill="#fff9f4">
+    <path d="M33 46V266" stroke="#c8b1f6" stroke-width="2" stroke-dasharray="4 5"/>
+    <g transform="translate(33 42)">
+      <circle r="16" fill="#30224b" stroke="#9edfee"/>
+      <text y="6" text-anchor="middle">1</text>
+      <text x="31" y="-3" font-weight="bold" fill="#9edfee">Gözlem</text>
+      <text x="31" y="22">Öğrenci sınavı geçemedi.</text>
+    </g>
+    <g transform="translate(33 117)">
+      <circle r="16" fill="#30224b" stroke="#ffdc9e"/>
+      <text y="6" text-anchor="middle">2</text>
+      <text x="31" y="-3" font-weight="bold" fill="#ffdc9e">Varsayım</text>
+      <text x="31" y="22">Belki yeterince çalışmadı.</text>
+    </g>
+    <g transform="translate(33 192)">
+      <circle r="16" fill="#30224b" stroke="#ffdc9e"/>
+      <text y="6" text-anchor="middle">3</text>
+      <text x="31" y="-3" font-weight="bold" fill="#ffdc9e">Nedensel çıkarım</text>
+      <text x="31" y="22">Çalışmadığı için kaldı.</text>
+    </g>
+    <g transform="translate(33 267)">
+      <circle r="16" fill="#30224b" stroke="#ffdc9e"/>
+      <text y="6" text-anchor="middle">4</text>
+      <text x="31" y="-3" font-weight="bold" fill="#ffdc9e">Yargı</text>
+      <text x="31" y="22">“Tembel biri.”</text>
+    </g>
+    <path d="M24 318H336" stroke="#ac92ce"/>
+    <text text-anchor="middle" x="180" y="348">Sınav sonucu tek başına yalnızca</text>
+    <text text-anchor="middle" x="180" y="372">ilk cümleyi destekler.</text>
+  </g>
+</svg>

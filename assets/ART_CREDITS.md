@@ -77,3 +77,8 @@ Bu site için OpenAI görsel üretim aracıyla oluşturulan iki özgün suluboya
 ## WEB-033
 
 - `assets/img/blog/korunmamak-zarar-vermeyi-mesru-kilmaz.webp` · ChatGPT ile üretilen kapak görseli · 1200×675 · 116480 bayt · SHA-256 `34ec6d8d7e286d012b1df8f768b9a471da852f843f609c8c561a7beb7ada0cf9`
+
+## WEB-035
+
+- `assets/img/blog/hz-meryem-ve-insan-zihninin-sinirlari.webp` · ChatGPT ile üretilen özgün suluboya kapak. Duvarın ardındaki hurma ağacının sudaki yansıması. WebP, 1200×675, 111636 bayt.
+- `assets/img/blog/hz-meryem-ve-insan-zihninin-sinirlari-islak-sokak.svg` ve `assets/img/blog/hz-meryem-ve-insan-zihninin-sinirlari-gozlem-ve-yargi.svg` · Yazının örnekleri için Codex ile çizilen özgün vektör şemaları.
