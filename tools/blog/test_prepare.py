@@ -26,6 +26,10 @@ class EditorTests(unittest.TestCase):
             page.wait_for_url(origin + 'blog.html')
             page.click('#blog-grid a[href="blog/ozgun-icerik.html"]')
             page.wait_for_url(origin + 'blog/ozgun-icerik.html')
+            self.assertEqual(page.locator('link[rel="icon"]').evaluate('link => link.href'),
+                             origin + 'favicon.png')
+            self.assertEqual(page.locator('meta[property="og:site_name"]').get_attribute('content'),
+                             blog.AUTHOR)
             page.click('header a.brand')
             page.wait_for_url(origin + 'blog.html')
             browser.close()
