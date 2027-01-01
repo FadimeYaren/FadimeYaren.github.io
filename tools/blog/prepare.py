@@ -140,6 +140,8 @@ def plan(root, draft):
   <meta name="author" content="{AUTHOR}">
   <meta name="description" content="{desc}">
   <link rel="canonical" href="{BASE}{path}">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <meta property="og:site_name" content="{AUTHOR}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{BASE}{path}">
   <meta property="og:title" content="{title}">
